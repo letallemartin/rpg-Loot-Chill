@@ -71,3 +71,7 @@ def DrawArgent(hero):
     txt_argent = police.render(str(round(hero.argent, 1)),True,(0,0,0))
     fenetre.blit(gold_img, (640,0))
     fenetre.blit(txt_argent,(702,15))
+
+def draw_vague(jeu):
+    vague_txt = police.render(str(jeu.vague),True,(0,0,0))
+    fenetre.blit(vague_txt,(400,10))

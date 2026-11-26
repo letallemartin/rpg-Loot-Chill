@@ -5,11 +5,12 @@ from Hero_base import Hero
 from projectile import Projectile
 
 class Jeu:
-	def __init__(self, tab, hero, hero_pos, tab_proj):
+	def __init__(self, tab, hero, hero_pos, tab_proj, vague = 0):
 		self.tab = tab
 		self.hero = hero
 		self.hero_pos = hero_pos
 		self.tab_proj = tab_proj
+		self.vague = vague
 
 	def est_vie(self, perso):
 		return perso.vie > 0
@@ -22,20 +23,22 @@ class Jeu:
 		print(ennemi.pos[3])
 
 	def action_ennemi(self, ennemi):
-            if ennemi.pos[0] >= 150:
-                ennemi.change_pos(ennemi.vitesse, 0)
-            else:
-                temp = pygame.time.get_ticks()
-                if temp - ennemi.last_action >= 2000:
-                    self.hero.change_valeur("vie", -ennemi.attaque)
-                    ennemi.change_temps(temp)
+		if ennemi.pos[0] >= 150:
+			ennemi.change_pos(ennemi.vitesse, 0)
+		else:
+			temp = pygame.time.get_ticks()
+			if temp - ennemi.last_action >= 2000:
+				self.hero.change_valeur("vie", -ennemi.attaque)
+				ennemi.change_temps(temp)
 
 	def spawn_ennemi(self):
-		if len(self.tab) < 4:
-			x = random.randint(600, 700)
-			y = random.randint(50, 350)
-			ennemi = self.type_ennemi(x, y)
-			self.tab.append(ennemi)
+		if len(self.tab) == 0:
+			self.vague += 1
+			for i in range(4):
+				x = random.randint(600, 700)
+				y = random.randint(50, 350)
+				ennemi = self.type_ennemi(x, y)
+				self.tab.append(ennemi)
 
 	def type_ennemi(self, x, y):
 		luk = random.randint(1,100)
@@ -48,7 +51,6 @@ class Jeu:
 		return ennemi
 
 	def ennemie_proche(self):
-		
 		cible = self.tab[0]
 		for ennemie in self.tab[1:]:
 			if ennemie.pos[0] < cible.pos[0]:

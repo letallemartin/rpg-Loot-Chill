@@ -46,6 +46,7 @@ def boucle(running):
 		affichage.DrawJoueur(joueur, hero1)
 		affichage.DrawXP(hero1)
 		affichage.DrawArgent(hero1)
+		affichage.draw_vague(jeu)
 		if not jeu.est_vie(hero1):
 			running = False
 		pygame.display.flip()
