@@ -32,6 +32,11 @@ class Jeu:
 				ennemi.change_temps(temp)
 
 	def spawn_ennemi(self):
+		'''
+		génére 4 ennemie si la liste d'ennemies est vide
+		entré: self
+		action: si la condition est valide recupére l'ennemie de type_ennemi et l'ajoute à la liste d'ennemie (action répété 4 fois)
+		'''
 		if len(self.tab) == 0:
 			self.vague += 1
 			for i in range(4):
@@ -41,6 +46,11 @@ class Jeu:
 				self.tab.append(ennemi)
 
 	def type_ennemi(self, x, y):
+		'''
+		génére un ennemie aléatoire avec un niveau de difficulté 
+		entré: self, x, y
+		action: Ennemie généré avec ces caractéristique
+		'''
 		luk = random.randint(1,100)
 		if 60 <= luk <= 80 and self.hero.xp["niveau"] > 1:
 			ennemi = Ennemie(65,5, 0, [x, y, 50, 50], 2, -0.20)
@@ -56,7 +66,6 @@ class Jeu:
 			if ennemie.pos[0] < cible.pos[0]:
 				cible = ennemie
 		return cible
-       
 			
 	def attaque_hero(self):
 		temp = pygame.time.get_ticks()

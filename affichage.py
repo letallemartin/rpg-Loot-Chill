@@ -17,9 +17,9 @@ fire_img = pygame.transform.scale(fire_img, (100, 100))
 fenetre = pygame.display.set_mode((800, 600))
 police = pygame.font.SysFont(None, 25)
 
-bouton_maxvie = {"rect":pygame.Rect((300,500,150,60)),"txt": "+ max vie","prix":10,"couleur":(50,150,90)}
-bouton_attaque = {"rect":pygame.Rect((500,500,150,60)),"txt" :"+ degats","prix":10,"couleur":(180,80,60)}
-bouton_vie = {"rect":pygame.Rect((100,500,150,60)),"txt" :"heal","prix":100,"couleur": (27,10,150)}
+bouton_maxvie = {"rect":pygame.Rect((300,500,150,60)),"txt": "+ max vie","prix":15,"couleur":(50,150,90)}
+bouton_attaque = {"rect":pygame.Rect((500,500,150,60)),"txt" :"+ degats","prix":15,"couleur":(180,80,60)}
+bouton_vie = {"rect":pygame.Rect((100,500,150,60)),"txt" :"heal","prix":10,"couleur": (27,10,150)}
 
 liste_bt =[bouton_maxvie,bouton_attaque,bouton_vie]
 
@@ -28,6 +28,9 @@ xp_cadre = pygame.transform.scale(xp_cadre, (210, 210))
 
 gold_img = pygame.image.load("images/ui_xp2.png") # a modif nom png
 gold_img = pygame.transform.scale(gold_img, (80, 45))
+
+vague_img = pygame.image.load("images/vague.png")
+vague_img = pygame.transform.scale(vague_img, (50, 50))
 
 def DrawFond():
 	fenetre.blit(paysage_img, (0, 0))
@@ -73,5 +76,6 @@ def DrawArgent(hero):
     fenetre.blit(txt_argent,(702,15))
 
 def draw_vague(jeu):
-    vague_txt = police.render(str(jeu.vague),True,(0,0,0))
-    fenetre.blit(vague_txt,(400,10))
+	fenetre.blit(vague_img, (380,-5))
+	vague_txt = police.render(str(jeu.vague),True,(0,0,0))
+	fenetre.blit(vague_txt,(400,10))
