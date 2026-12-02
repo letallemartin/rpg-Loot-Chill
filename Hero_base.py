@@ -4,7 +4,7 @@ class Hero:
 		self.max_vie = max_vie #int
 		self.attaque = attaque #int
 		self.argent = argent #int
-		self.last_action = last_action
+		self.last_action = last_action #float
 		self.xp = xp #dico
 
 	def change_vie(self, new):
@@ -17,7 +17,7 @@ class Hero:
 		setattr(self, valeur, act + new)
 
 
-	def change_temps(self, new): #temp
+	def change_temps(self, new): #temps
 		self.last_action = new
 
 	def change_dico(self, cle, new):
@@ -28,4 +28,4 @@ class Hero:
 			print("cl: ",v,"al",x)
 		if self.xp["actuelle"] >  self.xp["max"]:
 			self.xp["niveau"] += 1
-			self.xp["actuelle"] -= self.xp["max"] #pr garder le surplu d'xp (ex 130 xp = 30xp et 1 niv)
+			self.xp["actuelle"] -= self.xp["max"] #pour garder le surplus d'xp (ex 130 xp = 30xp et 1 niv)
