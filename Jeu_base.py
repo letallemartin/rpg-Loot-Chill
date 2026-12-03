@@ -69,6 +69,14 @@ class Jeu:
 			if ennemie.pos[0] < cible.pos[0]:
 				cible = ennemie
 		return cible
+
+	def verif_pojectil(self):
+			for projectiles in self.tab_proj:
+				if self.action_projectile(projectiles):
+						projectiles.ennemi_cible.change_valeur("vie", -self.hero.attaque)
+						if not self.est_vie(projectiles.ennemi_cible):
+							self.verif_ennemi(projectiles.ennemi_cible)
+							self.tab.remove(projectiles.ennemi_cible)
 			
 	def attaque_hero(self):
 		"""
@@ -83,15 +91,8 @@ class Jeu:
 			projectile = Projectile([self.hero_pos[0] + self.hero_pos[2], self.hero_pos[1] + 25], 10, ennemi_cible)
 			self.tab_proj.append(projectile)
 			self.hero.change_temps(temp)
-		verif_projectile()
+		self.verif_pojectil()
 
-	def verif_pojectil(self):
-		for projectiles in self.tab_proj:
-			if self.action_projectile(projectiles):
-					projectiles.ennemi_cible.change_valeur("vie", -self.hero.attaque)
-					if not self.est_vie(projectiles.ennemi_cible):
-						self.verif_ennemi(projectiles.ennemi_cible)
-						self.tab.remove(projectiles.ennemi_cible)
 
 
 	def action_projectile(self, projectiles):

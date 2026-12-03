@@ -8,17 +8,17 @@ class Projectile:
 
 	def deplace_projectile(self):
 		"""
-		Calcule la pente entre la position actuelle du projectile et celle de
-		l'ennemi ciblé (avec un décalage de +40 pixels sur chaque axe). Avance le projectile de 3 pixels proportionnellement à la pente.
-		Le "except ZeroDivisionError" evite un crash lorsque la division par zero arrive
+		calcule le dplacement du projectil avec son angle d'apparition
 		entré: self
-		action:
+		action:Calcule la pente entre la position actuelle du projectile et celle de
+			l'ennemi ciblé (avec un décalage de +40 pixels sur chaque axe). Avance le projectile de 3 pixels proportionnellement à la pente.
+			Le "except ZeroDivisionError" evite un crash lorsque la division par zero arrive
 		"""
 		try:
 			pente = (self.ennemi_cible.pos[1] - self.pos[1] + 40) / (self.ennemi_cible.pos[0] - self.pos[0] + 40)
 			self.pos[0] += 3
 			self.pos[1] += pente * 3
-			self.angle = - ((math.atan(pente) * 180) / math.pi) # 45 = diff d'angle dui png
+			self.angle = - ((math.atan(pente) * 180) / math.pi)
 		except ZeroDivisionError:
 			pass
 
